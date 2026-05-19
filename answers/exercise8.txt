@@ -1,0 +1,66 @@
+rjnais@macpro-6 fs-containers % docker ps
+CONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS              PORTS                                           NAMES
+5cc1c6288fa4   nginx     "/docker-entrypoint.…"   8 minutes ago   Up 8 minutes        0.0.0.0:8080->80/tcp, [::]:8080->80/tcp         jovial_taussig
+7433eb4afea4   mongo     "docker-entrypoint.s…"   2 hours ago     Up About a minute   0.0.0.0:3456->27017/tcp, [::]:3456->27017/tcp   todo-backend-mongo-1
+rjnais@macpro-6 fs-containers % docker exec -it todo-backend-mongo-1 bash
+root@7433eb4afea4:/# mongosh -u root -p example
+Current Mongosh Log ID: 6a0abc03778290bc98d1a7ba
+Connecting to:          mongodb://<credentials>@127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.8.3
+Using MongoDB:          8.2.9
+Using Mongosh:          2.8.3
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-05-18T07:09:23.389+00:00: Using the XFS filesystem is strongly recommended with the WiredTiger storage engine. See http://dochub.mongodb.org/core/prodnotes-filesystem
+   2026-05-18T07:09:23.667+00:00: For customers running the current memory allocator, we suggest changing the contents of the following sysfsFile
+   2026-05-18T07:09:23.667+00:00: We suggest setting the contents of sysfsFile to 0.
+   2026-05-18T07:09:23.667+00:00: We suggest setting swappiness to 0 or 1, as swapping can cause performance problems.
+------
+
+test> show dbs
+admin         100.00 KiB
+config         36.00 KiB
+local          72.00 KiB
+the_database   68.00 KiB
+test> use the_database
+switched to db the_database
+the_database> show collections
+todos
+the_database> db.todos.find({})
+[
+  {
+    _id: ObjectId('6a0aa4970173b9e0dbd1a7bb'),
+    text: 'Write code',
+    done: true
+  },
+  {
+    _id: ObjectId('6a0aa4970173b9e0dbd1a7bc'),
+    text: 'Learn about containers',
+    done: false
+  },
+]
+the_database> db.todos.insertOne({ text: "Increase the number of tools in my tool belt", done: false})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6a0abd4b778290bc98d1a7bb')
+}
+the_database> db.todos.find({})
+[
+  {
+    _id: ObjectId('6a0aa4970173b9e0dbd1a7bb'),
+    text: 'Write code',
+    done: true
+  },
+  {
+    _id: ObjectId('6a0aa4970173b9e0dbd1a7bc'),
+    text: 'Learn about containers',
+    done: false
+  },
+  {
+    _id: ObjectId('6a0abd4b778290bc98d1a7bb'),
+    text: 'Increase the number of tools in my tool belt',
+    done: false
+  }
+]

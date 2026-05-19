@@ -1,0 +1,51 @@
+rjnais@macpro-6 todo-backend % docker exec -it todo-backend-redis-1 bash
+root@82ba5c8a8232:/data# redis-cli
+127.0.0.1:6379> KEYS *
+1) "added_todos"
+127.0.0.1:6379> GET added_todos
+"1"
+127.0.0.1:6379> SET added_todos "9001"
+OK
+127.0.0.1:6379> GET added_todos
+"9001"
+
+rjnais@macpro-6 fs-containers % curl -s -i -X POST http://localhost:3000/todos \
+  -H 'Content-Type: application/json' \
+  -d '{"text":"Redis incr","done":false}'
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 75
+ETag: W/"4b-dZgRaz5/2O5BX4jPJC18T5A8P/s"
+Date: Tue, 19 May 2026 00:33:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"text":"Redis incr","done":false,"_id":"6a0bafcd11d64f325615ca54","__v":0}%
+
+127.0.0.1:6379> GET added_todos
+"9002"
+127.0.0.1:6379> DEL added_todos
+(integer) 1
+127.0.0.1:6379> GET added_todos
+(nil)
+
+rjnais@macpro-6 fs-containers % curl -s -i -X POST http://localhost:3000/todos \
+  -H 'Content-Type: application/json' \
+  -d '{"text":"Redis incr from nill","done":false}'
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 85
+ETag: W/"55-Z+8CCHbTKqylm4Aj9CVcI6ak7Bw"
+Date: Tue, 19 May 2026 00:35:07 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"text":"Redis incr from nill","done":false,"_id":"6a0bb03b11d64f325615ca56","__v":0}%
+
+127.0.0.1:6379> GET added_todos
+"1"
+

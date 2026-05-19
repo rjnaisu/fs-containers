@@ -1,0 +1,18 @@
+rjnais@macpro-6 fs-containers % docker run -it ubuntu bash
+Unable to find image 'ubuntu:latest' locally
+latest: Pulling from library/ubuntu
+2113f8d7eb32: Pull complete
+4a7720058461: Pull complete
+Digest: sha256:f3d28607ddd78734bb7f71f117f3c6706c666b8b76cbff7c9ff6e5718d46ff64
+Status: Downloaded newer image for ubuntu:latest
+root@888c3eccec41:/# ls
+bin  boot  dev  etc  home  lib  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  usr  var
+root@888c3eccec41:/# mkdir /usr/src/app
+root@888c3eccec41:/# cd /usr/src/app/
+root@888c3eccec41:/usr/src/app# ls
+root@888c3eccec41:/usr/src/app# touch index.js
+root@888c3eccec41:/usr/src/app# ls
+index.js
+root@888c3eccec41:/usr/src/app# exit
+exit
+rjnais@macpro-6 fs-containers %

@@ -1,0 +1,5 @@
+root@888c3eccec41:/# ls
+bin  boot  dev  etc  home  lib  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  usr  var
+root@888c3eccec41:/# nano /usr/src/app/index.js
+root@888c3eccec41:/# cat /usr/src/app/index.js
+console.log('Hello World')

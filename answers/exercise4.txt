@@ -1,0 +1,4 @@
+root@888c3eccec41:/# nodejs -v
+v22.22.1
+root@888c3eccec41:/# node /usr/src/app/index.js
+Hello World
